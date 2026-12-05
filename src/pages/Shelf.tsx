@@ -74,7 +74,7 @@ export function Shelf() {
                 </ChipButton>
               ))}
               <span className="ml-auto hidden items-center gap-2 sm:flex">
-                <ButtonLink href="/export/bookmarks.html" variant="outline" size="sm" icon={<Download aria-hidden className="size-4" />}>
+                <ButtonLink href="/api/export" target="_blank" rel="noopener" download variant="ghost" size="sm" icon={<Download aria-hidden className="size-4" />}>
                   Bookmarks file
                 </ButtonLink>
               </span>
@@ -127,7 +127,7 @@ export function Shelf() {
           <Container size="xl" className="flex flex-wrap items-center gap-x-2 gap-y-1 py-6 text-[13px] text-subtle">
             <span>Shelf</span>
             <span aria-hidden>·</span>
-            <a href="/export/bookmarks.html" className="underline decoration-faint underline-offset-2 hover:text-ink">
+            <a href="/api/export" target="_blank" rel="noopener" download className="underline decoration-faint underline-offset-2 hover:text-ink">
               Download the bookmark file
             </a>
             <span className="ml-auto">Imports into Chrome, Firefox, Safari and Edge</span>

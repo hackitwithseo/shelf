@@ -156,7 +156,7 @@ function Manage({ items }: { items: LinkItem[] }) {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <ButtonLink href="/export/bookmarks.html" variant="outline" size="sm" icon={<Download aria-hidden className="size-4" />}>
+          <ButtonLink href="/api/export" target="_blank" rel="noopener" download variant="outline" size="sm" icon={<Download aria-hidden className="size-4" />}>
             Download .html
           </ButtonLink>
           <Button
