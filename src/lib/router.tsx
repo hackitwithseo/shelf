@@ -53,7 +53,7 @@ export function navigate(to: string, { replace = false }: { replace?: boolean } 
 
 export function scrollToHash(hash: string, smooth = true) {
   if (!hash) {
-    window.scrollTo({ top: 0, bottom: 0, behavior: 'instant' as ScrollBehavior })
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     return
   }
   const el = document.getElementById(decodeURIComponent(hash.slice(1)))
