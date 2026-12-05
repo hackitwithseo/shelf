@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /*
   Keepsake design tokens. Every colour, radius, shadow and motion value the
   app uses lives here; components read them as Tailwind utilities
@@ -143,4 +145,47 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.dark {
+  --color-canvas: #0b0c0a;
+  --color-paper: #13140f;
+  --color-panel: #1a1b16;
+  --color-white: #1f2019;
+  --color-chip: #23241d;
+  --color-chip-2: #2c2d25;
+  --color-line: #2a2b24;
+  --color-line-2: #3a3b33;
+
+  --color-ink: #f2f2ea;
+  --color-ink-2: #d6d7ce;
+  --color-muted: #a3a59e;
+  --color-subtle: #8b8d87;
+  --color-faint: #5a5c55;
+
+  --color-lime: #9bf06a;
+  --color-lime-hover: #8ee55a;
+  --color-lime-press: #7fdc48;
+  --color-lime-soft: #1f2d12;
+  --color-leaf: #b8f08a;
+
+  --color-danger: #f07a6e;
+  --color-danger-soft: #2a1512;
+  --color-warn: #f0c060;
+
+  --color-sw-sand: #2a2822;
+  --color-sw-lilac: #24222d;
+  --color-sw-sky: #1f242d;
+  --color-sw-sage: #20261f;
+  --color-sw-blush: #2d201d;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-pop: 0 30px 70px -30px rgb(0 0 0 / 0.6), 0 2px 8px rgb(0 0 0 / 0.3);
+  --shadow-inset: inset 0 0 0 1px var(--color-line);
+  --shadow-lime: 0 0 0 1px rgb(110 200 60 / 0.35), 0 8px 24px -8px rgb(110 200 60 / 0.6);
+}
+
+.dark html,
+.dark body {
+  color-scheme: dark;
 }
