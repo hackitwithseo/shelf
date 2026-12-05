@@ -55,7 +55,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   )
 })
 
-export function ButtonLink({ href, variant, size, icon, iconEnd, force, className, children, ...rest }: Common & { href: string; className?: string; children: ReactNode; 'aria-label'?: string; target?: string; rel?: string }) {
+export function ButtonLink({ href, variant, size, icon, iconEnd, force, className, children, ...rest }: Common & { href: string; className?: string; children: ReactNode; 'aria-label'?: string; target?: string; rel?: string; download?: boolean | string }) {
   return (
     <Link href={href} data-force={force} className={buttonClass(variant, size, className)} {...rest}>
       {icon}

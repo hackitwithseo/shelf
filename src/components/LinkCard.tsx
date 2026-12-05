@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 
 import type { LinkItem } from '../content'
@@ -8,6 +9,8 @@ import { Tag } from './Chip'
 export function LinkCard({ item }: { item: LinkItem }) {
   const domain = domainOf(item.url)
   const initial = (item.title || domain).trim().charAt(0).toUpperCase()
+  const favicon = `https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(domain)}`
+  const [iconFailed, setIconFailed] = useState(false)
 
   return (
     <a
@@ -17,8 +20,18 @@ export function LinkCard({ item }: { item: LinkItem }) {
       className="group flex h-full flex-col gap-3 rounded-xl bg-panel p-5 shadow-[inset_0_0_0_1px_var(--color-line)] transition-[box-shadow,transform] duration-(--duration-base) ease-out-soft hover:-translate-y-0.5 hover:shadow-[inset_0_0_0_1px_var(--color-line-2),0_14px_30px_-18px_rgb(30_30_15/0.3)] focus-visible:-translate-y-0.5"
     >
       <div className="flex items-start gap-3">
-        <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-md bg-chip text-[17px] font-semibold text-ink-2">
-          {initial}
+        <span aria-hidden className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-md bg-chip text-[17px] font-semibold text-ink-2">
+          {iconFailed ? (
+            initial
+          ) : (
+            <img
+              src={favicon}
+              alt=""
+              loading="lazy"
+              className="size-7"
+              onError={() => setIconFailed(true)}
+            />
+          )}
         </span>
         <span className="min-w-0">
           <span className="block text-[15.5px] leading-[1.3] font-medium tracking-[-0.015em] text-ink">{item.title}</span>
